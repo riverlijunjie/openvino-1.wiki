@@ -1,6 +1,6 @@
 # How to enable conditional compilation for new component
 
-There are several macros for conditional compilation(CC) feature enablement, and each CC mode(SELECTIVE_BUILD_ANALYZER and SELECTIVE_BUILD) have difference macro definition with the same macro name.
+There are several macros to help enable conditional compilation(CC) feature for new component, and in each CC mode(SELECTIVE_BUILD_ANALYZER and SELECTIVE_BUILD) they must be defined with same name but difference macro content definition. Developer can apply or reference these macros for own component's conditional compilation enablement. You can find these macros in [selective_buld.h](https://github.com/openvinotoolkit/openvino/blob/master/src/common/conditional_compilation/include/openvino/cc/selective_build.h) and [itt.hpp](https://github.com/openvinotoolkit/openvino/blob/master/src/common/conditional_compilation/include/openvino/cc/pass/itt.hpp).
 
 ## Important macro in conditional compilation
 
