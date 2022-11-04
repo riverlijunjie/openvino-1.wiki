@@ -6,7 +6,7 @@ There are several macros to help enable conditional compilation(CC) feature for 
 
 ### 1. Macro in SELECTIVE_BUILD_ANALYZER mode
 #### OV_CC_DOMAINS
-   It defines domains for conditional compilation, in which contains 3 macros to define detail domains(simple scope, switch/cases and factories). The implement code is: `rgb(9,105,218)`
+   It defines domains for conditional compilation, in which contains 3 macros to define detail domains(simple scope, switch/cases and factories). The implement code is: `#0920F0`
 ```
     #  define OV_CC_DOMAINS(Module)                                                                     \
        OV_ITT_DOMAIN(OV_PP_CAT(SIMPLE_, Module));  /* Domain for simple scope surrounded by ifdefs */ \
