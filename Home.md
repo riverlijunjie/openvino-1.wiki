@@ -199,7 +199,7 @@ An example:
 ```
     Note: It will benefit more if build OpenVINO static library with conditional complication, you can add option of `-DBUILD_SHARED_LIBS=OFF`.
 
-#### run test sample 
+#### Run test sample 
 Run test samples built in SELECTIVE_BUILD and check whether there will be any error reported.
 ```
     ./benchmark_app -m <your_model.xml> -d CPU
