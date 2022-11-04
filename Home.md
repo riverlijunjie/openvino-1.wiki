@@ -98,10 +98,10 @@ They are empty.
 
 
 ## Enable conditional complication for a new component or domain
-### step 1
+### step 1: requirement analyze
 Analyze which code region need conditional complication and figure out requirement for conditional complication.
 
-### step 2
+### step 2: create itt.hpp if possible
 Create itt.hpp file in the target component directory, in which you need define some particular macro needed by conditional compilation if existed macro cannot meet requirement. An example [itt.hpp](https://github.com/openvinotoolkit/openvino/blob/master/src/common/transformations/src/itt.hpp).
 
 - Add macro into itt.hpp to define new CC domain:
@@ -142,7 +142,7 @@ Create itt.hpp file in the target component directory, in which you need define 
     #endif
 ```
 
-### step 3
+### step 3: apply CC macro
 Apply the CC macro into your code region that need conditional compilation.
 An example:
 ```ruby
