@@ -16,13 +16,13 @@ There are several macros to help enable conditional compilation(CC) feature for 
 Notice: macro `OV_PP_CAT` will connect 2 symbols together, and macro `OV_ITT_DOMAIN` is used to declare domain with a given name for ITT profiling. 
 
 #### OV_SCOPE
-It will leverage `OV_ITT_SCOPED_TASK` to annotate code region until scope exit, which will be profiled whether need to set to be active code region or not, the active code region will generate a macro definition with prefix of “SIMPLE_” in the header file to make it can be built in `SELECTIVE_BUILD` mode, while the inactive code region will be excluded in the following build.
+It will leverage `OV_ITT_SCOPED_TASK` to help annotate code region until scope exit, which will be profiled whether need to set to be active code region or not, the active code region will generate a macro definition with prefix of “SIMPLE_” in the header file to make it can be built in `SELECTIVE_BUILD` mode, while the inactive code region will be excluded in the following build.
 ```
     # define OV_SCOPE(Module, region) OV_ITT_SCOPED_TASK(OV_PP_CAT(SIMPLE_, Module), OV_PP_TOSTRING(region));
 ```
 
 #### OV_SWITCH
-It is mainly used for template class to verify specified input parameter whether match template parameter types. It will check each template parameter types (Cases)  and return true if is matched or return false if not match any one. If matched, it will be annotated as active code region. The Cases can be defined by macro **OV_CASE**, which is a `case_wrapper` structure to store data type and its value. Most of case, `OV_SWITCH` will combine `OV_CASE` to work together, there is a simple example:
+It is mainly used for template class to verify specified input parameter whether match template parameter types. It will check each template parameter types (Cases) and return true if is matched or return false if not match any one. If matched, it will be labeled as active code region. The Cases can be defined by macro **OV_CASE**, which is a `case_wrapper` structure to store data type and its value. Most of case, `OV_SWITCH` will combine `OV_CASE` to work together, there is a simple example:
 ```
    OV_SWITCH(intel_cpu, OneHotExecute, ctx, output_precision.size(),
               OV_CASE(sizeof(uint32_t), uint32_t),
@@ -46,29 +46,29 @@ They are very similar except for different region suffix, one is run on function
 ```
 
 
-### 2. SELECTIVE_BUILD Mode
+### 2. Macro in SELECTIVE_BUILD mode
 
 #### OV_CC_DOMAINS
 It is empty in this mode.
 
 #### OV_CC_SCOPE_IS_ENABLED
-It checks whether the condition is true or false, it always is embedded in OV_SCOPE or MATCHER_SCOPE to decide whether the following code region need be removed from binaries.
+It checks whether the condition is true or false, it always is embedded in **OV_SCOPE** or **MATCHER_SCOPE** to decide whether the following code region need be excluded out of final binaries.
 
 #### OV_SCOPE
-It will check whether the region in this module is active or inactive code by the macros of header file generated in analyzed mode. The generated macros name format is <module>_<region>, in which module name is passed by the parameters of OV_SCOPE. 
+It will check whether the code region in this module is active or inactive by the macros of header file generated in previous analyzed mode. The generated macros name format is <module>_<region>, in which module name is passed by the parameters of OV_SCOPE. 
 ```
     # define OV_SCOPE(Module, region)                                                   \
         for (bool ovCCScopeIsEnabled = OV_PP_IS_ENABLED(OV_PP_CAT3(Module, _, region)); ovCCScopeIsEnabled;  ovCCScopeIsEnabled = false)
 ```
 
 #### OV_SWITCH
-It will decide whether the template class parameter match operation need be removed from final binaries. If in analyzed mode, the match operation is false, the code will be excluded in SELECTIVE_BUILD Mode.
+It will decide whether the template class parameter match operation need be excluded from final binaries. If the match operation is false in analyzed mode, the code region will be excluded in SELECTIVE_BUILD mode.
 
 #### OV_CASE and OV_CASE2
 They are used with OV_SWITCH to provide match cases.
 
 #### MATCHER_SCOPE
-It defines a string to represent the matcher name in this region, and then decide whether the code region is inactivated and removed from binaries, according to the OV_SCOPE result in analyzed mode.
+It defines a string to represent the matcher name in this region, and then decide whether the code region is inactivated and excluded from final binaries, according to the OV_SCOPE result in analyzed mode.
 ```
     # define MATCHER_SCOPE(region)                                        \
         const std::string matcher_name(OV_PP_TOSTRING(region));          \
@@ -80,6 +80,7 @@ It defines a string to represent the matcher name in this region, and then decid
 They are very similar, and functionality is same with MATCHER_SCOPE plus throw error.
 
 ### 3. Non Conditional Compilation
+It means that conditional compilation is disabled.
 
 #### OV_CC_DOMAINS
 It is empty in this mode
@@ -99,13 +100,13 @@ They are empty.
 
 
 
-## Develop Conditional complication for a new component or domain
+## Enable conditional complication for a new component or domain
 
 ### 1. Analyze which code region need conditional complication and figure out requirement for conditional complication.
 
 ### 2. Create itt.hpp file in the target component directory, in which you need define some particular macro needed by conditional compilation if existed macro cannot meet requirement. An example [itt.hpp](https://github.com/openvinotoolkit/openvino/blob/master/src/common/transformations/src/itt.hpp).
 
-#### Add macro into itt.hpp to define CC domain
+#### Add macro into itt.hpp to define new CC domain
 ```
     #include <openvino/cc/selective_build.h>
     #include <openvino/itt.hpp>
@@ -142,7 +143,7 @@ The same macro should be defined in the 3 modes separately, below is an example:
     #endif
 ```
 
-#### Apply the CC macro into your code region the need conditional compilation.
+#### Apply the CC macro into your code region that need conditional compilation.
 An example:
 ```
     shared_ptr<ov::Node> ov::op::internal::AUGRUCell::clone_with_new_inputs(const OutputVector& new_args) const {
