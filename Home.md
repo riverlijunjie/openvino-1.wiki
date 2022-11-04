@@ -205,5 +205,5 @@ Run test samples built in SELECTIVE_BUILD and check whether there will be any er
     ./benchmark_app -m <your_model.xml> -d CPU
 ``` 
 
-#### Check the binaries size benefit. 
-    Get the binaries size and compare with master branch result(need do as step 1~4), check whether the binaries is smaller than master, in general 100~500 KB.
+#### Check the binaries size benefit.
+Get the binaries size and compare with master branch result(need do as step 1~4), check whether the binaries is smaller than master, in general 100~500 KB.
