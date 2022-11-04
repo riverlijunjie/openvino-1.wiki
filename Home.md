@@ -1,4 +1,4 @@
-# How to develop conditional compilation for new component
+# How to enable conditional compilation for new component
 
 There are several macros for conditional compilation(CC) feature enablement, and each CC mode(SELECTIVE_BUILD_ANALYZER and SELECTIVE_BUILD) have difference macro definition with the same macro name.
 
