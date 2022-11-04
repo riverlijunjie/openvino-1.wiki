@@ -9,10 +9,10 @@ OpenVINO conditional compilation(CC) can greatly optimize package binaries size 
 Note: If above options are not enabled, conditional compilation will be OFF and default behavior is kept, all features of OpenVINO are enabled. You can igore `SELECTIVE_BUILD` or set option `-DSELECTIVE_BUILD=OFF` 
 
 
-
 ## Tutorials
 
-* [develop_cc_for_new_component](./develop_cc_for_new_component.md)
+* [OpenVINO Conditional Compilation](../../../../docs/dev/conditional_compilation.md)
+* [Develop_CC_for_new_component](./develop_cc_for_new_component.md)
 
 ## How to contribute to the OpenVINO repository
 
