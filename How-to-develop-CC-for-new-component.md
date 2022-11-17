@@ -12,7 +12,7 @@
 There are several macros to help enable conditional compilation(CC) feature for new component, and in each CC mode(SELECTIVE_BUILD_ANALYZER and SELECTIVE_BUILD) they must be defined with same name but difference macro content. Developer can apply or reference these macros for own component's conditional compilation enablement. You can find these macros in [selective_buld.h](https://github.com/openvinotoolkit/openvino/blob/master/src/common/conditional_compilation/include/openvino/cc/selective_build.h) and [itt.hpp](https://github.com/openvinotoolkit/openvino/blob/master/src/common/conditional_compilation/include/openvino/cc/pass/itt.hpp).
 
 
-|  Macros | SELECTIVE_BUILD_ANALYZER | SELECTIVE_BUILD | Non Conditional Compilation |
+|  Macros | SELECTIVE_BUILD_ANALYZER | SELECTIVE_BUILD | Off Conditional Compilation |
 |---------|--------------------------| ----------------|-----------------------------|
 | OV_CC_DOMAINS | defines CC domains |  empty | empty  |
 | OV_SCOPE | annotate code region | exclude inactive code region | empty |
@@ -36,7 +36,7 @@ https://github.com/openvinotoolkit/openvino/blob/34b76584f724ad07ed27c8ea27777ac
 
 
 #### OV_SWITCH
-It is mainly used for template class to verify specified input parameter whether match template parameter types. It will check each template parameter types (Cases) and return true if is matched or return false if not match any one. If matched, it will be labeled as active code region. The Cases can be defined by macro **OV_CASE**, which is a `case_wrapper` structure to store data type and its value. Most of case, `OV_SWITCH` will combine `OV_CASE` to work together, there is a simple example:
+It is mainly used for template class to verify specified input parameter whether match template parameter types. It will check each template parameter types (`Cases`) and return true if is matched or return false if not match any one. If matched, it will be labeled as active code region. The `Cases` can be defined by macro *OV_CASE*, which is a `case_wrapper` structure to store data type and its value. Most of case, `OV_SWITCH` will combine `OV_CASE` to work together, there is a simple example:
 
 https://github.com/openvinotoolkit/openvino/blob/34b76584f724ad07ed27c8ea27777ac46df92c23/src/plugins/intel_cpu/src/nodes/one_hot.cpp#L158-L161
 
@@ -63,10 +63,33 @@ It is empty in this mode.
 It checks whether the condition is true or false, it always is embedded in **OV_SCOPE** or **MATCHER_SCOPE** to decide whether the following code region need be excluded out of final binaries.
 
 #### OV_SCOPE
-It will check whether the code region in this module is active or inactive by the macros of header file generated in previous analyzed mode. The generated macros name format is <module>_<region>, in which module name is passed by the parameters of OV_SCOPE. 
+It will check whether the code region in this module is active or inactive by the macros in header file(`conditional_compilation_gen.h`) generated in previous analyzed mode. The generated macros name format is <module>_<region>, in which module name is passed by the parameters of OV_SCOPE. 
 
 https://github.com/openvinotoolkit/openvino/blob/34b76584f724ad07ed27c8ea27777ac46df92c23/src/common/conditional_compilation/include/openvino/cc/selective_build.h#L181-L183
 
+There is an example of `conditional_compilation_gen.h`:
+```
+#define ov_pass_FixRtInfo_run_on_function 1
+#define ov_pass_GraphRewrite_run_on_model 1
+#define ov_pass_InitNodeInfo_run_on_function 1
+#define ov_pass_ConstantFolding_run_on_model 1
+#define ov_pass_SubtractFusion 1
+#define ov_pass_SharedShapeOf_run_on_function 1
+#define ov_pass_SimplifyShapeOfSubGraph_run_on_function 1
+#define ov_pass_PropagateNMSPath 1
+#define ov_pass_UselessStridedSliceEraser_run_on_function 1
+#define ov_pass_SharedStridedSliceEraser_run_on_function 1
+#define ov_pass_GroupedStridedSliceOptimizer_run_on_function 1
+#define ov_pass_StridedSliceOptimization_run_on_function 1
+#define ov_pass_EliminateConvert 1
+#define ov_pass_EliminateEltwise 1
+#define ov_pass_Unsupported 1
+#define ov_pass_PassThrough 1
+#define ov_pass_Binary 1
+#define ov_pass_ConvertPassThrough 1
+#define ov_pass_BackwardGraphRewrite_run_on_model 1
+#define ov_pass_Constant_run_on_function 1
+```
 
 #### OV_SWITCH
 It will decide whether the template class parameter match operation need be excluded from final binaries. If the match operation is false in analyzed mode, the code region will be excluded in SELECTIVE_BUILD mode.
@@ -78,7 +101,6 @@ They are used with OV_SWITCH to provide match cases.
 It defines a string to represent the matcher name in this region, and then decide whether the code region is inactivated and excluded from final binaries, according to the OV_SCOPE result in analyzed mode.
 
 https://github.com/openvinotoolkit/openvino/blob/34b76584f724ad07ed27c8ea27777ac46df92c23/src/common/conditional_compilation/include/openvino/cc/pass/itt.hpp#L30-L33
-
 
 #### RUN_ON_FUNCTION_SCOPE and RUN_ON_MODEL_SCOPE
 They are very similar, and functionality is same with MATCHER_SCOPE plus throw error.
@@ -182,7 +204,7 @@ In `SELECTIVE_BUILD=COLLECT` stage, if it was not called, then in `SELECTIVE_BUI
             -DSELECTIVE_BUILD=COLLECT \
             -B build \
             -S .
-    cmake -build build -j `nproc`
+    cmake --build build -j `nproc`
 ```
 
 #### Generate and collect analyzed data
