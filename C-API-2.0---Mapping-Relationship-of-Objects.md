@@ -2,7 +2,6 @@
 
 Here is the details introduction about the matching relationship between C structures and C++ classes: 
 | C Structure | C++ Class | Description | File Location
-
 |:---         |:---       |:---         |:---
 | `ov_core_t` | `ov::Core` | structure represents `ov::Core` by a shared pointer | [ov_core.h](../include/openvino/c/ov_core.h)
 | `ov_version_t` | `ov::Version` | structure represents `ov::Version` by C implementation | [ov_core.h](../include/openvino/c/ov_core.h)
